@@ -23,5 +23,9 @@ class SecundaryActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val bundle = intent.extras
+
+        binding.tvwName.text = bundle?.getString ("USER_NAME")
     }
 }

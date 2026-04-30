@@ -26,10 +26,18 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+
         binding.btnSend.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("USER_NAME", binding.txtName.text.toString())
+                putInt("USER_AGE", 22)
+                putBoolean("IS_STUDENT", true)
+            }
             val intent = Intent(this, SecundaryActivity::class.java)
-            startActivity(intent)
+                intent.putExtras(bundle)
+                startActivity(intent)
+            }
+
 
         }
     }
-}
