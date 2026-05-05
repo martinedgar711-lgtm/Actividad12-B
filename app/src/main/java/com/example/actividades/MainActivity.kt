@@ -28,10 +28,12 @@ class MainActivity : AppCompatActivity() {
 
 
         binding.btnSend.setOnClickListener {
+            val miHeroe = Heroe("Aldo", 1)
             val bundle = Bundle().apply {
                 putString("USER_NAME", binding.txtName.text.toString())
                 putInt("USER_AGE", 22)
                 putBoolean("IS_STUDENT", true)
+                putParcelable("USER_HEROE", miHeroe)
             }
             val intent = Intent(this, SecundaryActivity::class.java)
                 intent.putExtras(bundle)

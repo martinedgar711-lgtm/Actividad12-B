@@ -26,6 +26,10 @@ class SecundaryActivity : AppCompatActivity() {
 
         val bundle = intent.extras
 
-        binding.tvwName.text = bundle?.getString ("USER_NAME")
+        val miHeroe = bundle?.getParcelable<Heroe>("USER_HEROE")
+
+        binding.tvwName.text = miHeroe?.nombre
+
+        //binding.tvwName.text = bundle?.getString ("USER_NAME")
     }
 }
